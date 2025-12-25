@@ -1,0 +1,231 @@
+:root {
+    --bg-color: #000;
+    --text-main: #fff;
+    --accent-color: #ff0000;
+    --border-color: #1a1a1a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none !important; }
+
+body { 
+    background: var(--bg-color); 
+    color: var(--text-main); 
+    font-family: 'JetBrains Mono', monospace; 
+    overflow-x: hidden; 
+    text-transform: uppercase;
+}
+
+#cursor {
+    width: 6px; height: 6px; background: #fff; border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 11000;
+    transform: translate(-50%, -50%); box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* ИНТРО */
+#intro-screen {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; display: flex; align-items: center; justify-content: center; z-index: 10000;
+}
+#intro-screen.fade-out { opacity: 0; visibility: hidden; transition: 1s; }
+.intro-logo { font-size: 40px; letter-spacing: 10px; margin-bottom: 20px; text-align: center; }
+.flicker { animation: flicker 2s infinite; }
+@keyframes flicker { 
+    0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.3; }
+}
+#enter-btn {
+    background: transparent;
+    border: 1px solid #1a1a1a; /* Почти невидимая рамка */
+    color: #444;               /* Тусклый цвет по умолчанию */
+    padding: 15px 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#enter-btn:hover {
+    border-color: #fff;       /* Рамка становится белой */
+    color: #fff;              /* Текст загорается белым */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1); /* Легкое свечение */
+    letter-spacing: 6px;      /* Текст немного "раздвигается" при наведении */
+}
+
+/* Эффект "скобок" по бокам (необязательно, но стильно) */
+#enter-btn::before, #enter-btn::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background: var(--accent-color);
+    top: 0;
+    transition: 0.3s;
+    opacity: 0;
+}
+
+#enter-btn::before { left: 0; }
+#enter-btn::after { right: 0; }
+
+#enter-btn:hover::before, #enter-btn:hover::after {
+    opacity: 1; /* При наведении появляются красные полоски по бокам */
+}
+
+/* ШАПКА */
+header {
+    position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center;
+    padding: 30px 40px; z-index: 1000; background: rgba(0,0,0,0.8); border-bottom: 1px solid var(--border-color);
+}
+.logo { font-size: 18px; letter-spacing: 3px; }
+.nav-link { color: #555; text-decoration: none; font-size: 11px; margin-right: 20px; transition: 0.3s; }
+.nav-link.active, .nav-link:hover { color: var(--accent-color); }
+
+/* КОНТЕНТ */
+main { padding: 140px 40px 60px 40px; }
+.about-title { color: var(--accent-color); font-size: 14px; margin-bottom: 30px; }
+.about-text-full { max-width: 800px; font-size: 14px; line-height: 1.6; color: #fff !important; margin-bottom: 50px; }
+
+.product-grid { 
+    display: grid; 
+    /* Фиксируем 5 колонок одинаковой ширины */
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 20px; /* Уменьшил отступ, чтобы 5 штук влезло по ширине */
+    margin-top: 60px; 
+}
+
+/* Адаптив: если экран маленький (телефон), сетка перестроится */
+@media (max-width: 1200px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.product-card { border: 1px solid var(--border-color); padding: 20px; transition: 0.3s; }
+.product-image { height: 300px; background: #0a0a0a; margin-bottom: 15px; }
+.product-name { font-size: 11px; display: block; margin-bottom: 5px; }
+.product-price { font-size: 10px; color: #555; }
+.add-to-cart-btn {
+    width: 100%;
+    background: none;
+    /* Сделали рамку светлее */
+    border: 1px solid #444; 
+    /* Текст теперь белый и яркий */
+    color: #ffffff; 
+    padding: 10px;
+    margin-top: 15px;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    opacity: 0.8; /* Небольшая прозрачность в покое */
+}
+
+/* Эффект при наведении */
+.add-to-cart-btn:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.05); /* Легкий блик при наведении */
+}
+
+/* Состояние, когда товар уже в корзине */
+.add-to-cart-btn[style*="opacity: 0.4"], 
+.add-to-cart-btn:disabled {
+    color: #888 !important;   /* Светло-серый текст для "Добавлено" */
+    border-color: #222 !important; 
+    opacity: 0.5 !important;
+}
+
+/* СТАТИСТИКА */
+.about-stats-centered { max-width: 400px; margin: 80px auto; }
+.stat-item { display: flex; justify-content: space-between; border-bottom: 1px solid #111; padding: 12px 0; font-size: 10px; color: #fff; }
+.stat-item span:last-child { color: var(--accent-color); }
+
+/* КОРЗИНА */
+.cart-overlay { position: fixed; top: 0; right: -100%; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 5000; transition: 0.5s; }
+.cart-overlay.active { right: 0; }
+.cart-content {
+    position: absolute;
+    right: 0;
+    width: 400px;
+    height: 100%;
+    background: #050505;
+    padding: 40px;
+    border-left: 1px solid #1a1a1a;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Список товаров в корзине */
+.cart-items-list {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/* Кнопка оформления */
+.checkout-btn {
+    width: 100%;
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 15px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.checkout-btn:hover {
+    background: var(--accent-color);
+    color: #fff;
+}
+
+/* Итоговая сумма */
+.cart-footer {
+    border-top: 1px solid #1a1a1a;
+    padding-top: 20px;
+}
+
+.total {
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.close-x { color: var(--accent-color); font-size: 20px; }
+.page { display: none; }
+.page.active { display: block; }
+
+/* ФУТЕР БЕЛЫЙ */
+footer { padding: 40px; border-top: 1px solid var(--border-color); text-align: center; }
+footer p { color: #ffffff !important; font-size: 11px; margin-bottom: 10px; opacity: 1 !important; }
+.tg-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--accent-color); /* Используем красный цвет акцента */
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border: 1px solid transparent;
+    padding: 5px 10px;
+    transition: 0.3s ease;
+}
+
+.tg-link:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+    background: rgba(255, 0, 0, 0.05);
+}

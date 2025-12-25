@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBYRMX | VIPER</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="intro-content">
+            <div class="intro-logo flicker">BBYRMX</div>
+            <div class="intro-status">SYSTEM_READY: 100%</div>
+            <button id="enter-btn">[ ВОЙТИ В СИСТЕМУ ]</button>
+        </div>
+    </div>
+
+    <div id="cursor"></div>
+
+    <div id="cartOverlay" class="cart-overlay">
+        <div class="cart-content">
+            <div class="cart-header">
+                <span>ВАШ ВЫБОР</span>
+                <span id="closeCart" class="close-x">✕</span>
+            </div>
+            <div id="cartItems" class="cart-items-list"></div>
+            <div class="cart-footer">
+                <div class="total">ИТОГО: <span id="cartTotal">0</span>$</div>
+                <button class="checkout-btn">ПЕРЕЙТИ К ОПЛАТЕ</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">BBYRMX</div>
+        <nav>
+            <div class="nav-group">
+                <a href="#" class="nav-link active" data-target="col1">КОЛЛЕКЦИЯ 1</a>
+                <a href="#" class="nav-link" data-target="col2">КОЛЛЕКЦИЯ 2</a>
+                <a href="#" class="nav-link" data-target="col3">КОЛЛЕКЦИЯ 3</a>
+                <a href="#" class="nav-link" data-target="col4">КОЛЛЕКЦИЯ 4</a>
+                <a href="#" class="nav-link" data-target="col5">КОЛЛЕКЦИЯ 5</a>
+            </div>
+        </nav>
+        <div class="cart-trigger" id="cartToggle">
+            КОРЗИНА [<span id="cartCount">0</span>]
+        </div>
+    </header>
+
+    <main>
+        <section class="about-section">
+            <div class="about-container">
+                <h2 class="about-title">[ SYSTEM_OVERVIEW ]</h2>
+                <div class="about-text-full">
+                    <p>BBYRMX — ЭТО ЦИФРОВАЯ ОБОЛОЧКА, СОЗДАННАЯ ДЛЯ ТЕХ, КТО СУЩЕСТВУЕТ ВНЕ УСТАНОВЛЕННЫХ ПРАВИЛ. МЫ НЕ ПРОИЗВОДИМ ОДЕЖДУ, МЫ СОЗДАЕМ УНИФОРМУ ДЛЯ ВЫЖИВАНИЯ В УСЛОВИЯХ МЕГАПОЛИСА.</p>
+                    <p>ЭСТЕТИКА VIPER: ТЕМНЫЙ УТИЛИТАРИЗМ, ТЕХНОГЕННЫЙ ХАОС И БЕЗКОМПРОМИССНЫЙ МИНИМАЛИЗМ. КАЖДЫЙ ДРОП — ЭТО ОГРАНИЧЕННЫЙ РЕСУРС. КАЖДАЯ ДЕТАЛЬ — ЭТО ФУНКЦИЯ.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="col1" class="page active">
+            <div class="product-grid" id="grid-col1"></div>
+        </section>
+        <section id="col2" class="page">
+            <div class="product-grid" id="grid-col2"></div>
+        </section>
+        <section id="col3" class="page">
+            <div class="product-grid" id="grid-col3"></div>
+        </section>
+        <section id="col4" class="page">
+            <div class="product-grid" id="grid-col4"></div>
+        </section>
+        <section id="col5" class="page">
+            <div class="product-grid" id="grid-col5"></div>
+        </section>
+
+        <section class="stats-section">
+            <div class="about-stats-centered">
+                <div class="stat-item"><span>ESTABLISHED:</span> <span>2025</span></div>
+                <div class="stat-item"><span>LOCATION:</span> <span>MOSCOW_CORE</span></div>
+                <div class="stat-item"><span>STATUS:</span> <span>ACTIVE_PROTOTYPE</span></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+    <div class="footer-content">
+        <p>2025 BBYRMX // ВСЕ ПРАВА ЗАЩИЩЕНЫ</p>
+        <p>Адрес: Москва, Яблочкино 23 // Контакты: +79633339887</p>
+        <a href="https://t.me/xx999999xxxx" target="_blank" class="tg-link">[ СВЯЗЬ_ЧЕРЕЗ_TG ]</a>
+    </div>
+</footer>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
